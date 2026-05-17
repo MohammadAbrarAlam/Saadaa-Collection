@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAADAA — Creative Prompt Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ivory: #FAF7F2;
+    --cream: #F5EFE6;
+    --beige: #E8DDD0;
+    --sand: #D4C5B0;
+    --taupe: #B8A89A;
+    --warm-brown: #8B7355;
+    --deep: #3D2B1F;
+    --accent: #C4956A;
+    --accent-light: #E8C9A8;
+    --image-color: #7B9E87;
+    --video-color: #6B7FA3;
+    --audio-color: #A3756B;
+    --logo-color: #9B8EA3;
+    --img-bg: #EBF2ED;
+    --vid-bg: #E8EDF5;
+    --aud-bg: #F5EDEB;
+    --logo-bg: #F0EBF5;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--ivory);
+    color: var(--deep);
+    min-height: 100vh;
+    line-height: 1.6;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--deep);
+    padding: 48px 40px 36px;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 280px; height: 280px;
+    border-radius: 50%;
+    background: rgba(196,149,106,0.12);
+  }
+  header::after {
+    content: '';
+    position: absolute;
+    bottom: -40px; left: 20%;
+    width: 180px; height: 180px;
+    border-radius: 50%;
+    background: rgba(196,149,106,0.07);
+  }
+  .header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+  .brand-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(36px, 6vw, 64px);
+    font-weight: 300;
+    color: var(--ivory);
+    line-height: 1.1;
+    letter-spacing: -0.5px;
+  }
+  header h1 span { color: var(--accent); font-style: italic; }
+  .header-sub {
+    font-size: 14px;
+    color: var(--sand);
+    margin-top: 14px;
+    font-weight: 300;
+    letter-spacing: 0.3px;
+  }
+  .header-meta {
+    display: flex;
+    gap: 20px;
+    margin-top: 28px;
+    flex-wrap: wrap;
+  }
+  .meta-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 50px;
+    padding: 7px 16px;
+    font-size: 12px;
+    color: var(--beige);
+    font-family: 'DM Mono', monospace;
+  }
+  .meta-pill .dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  /* ── NAV TABS ── */
+  .nav-bar {
+    background: var(--cream);
+    border-bottom: 1px solid var(--beige);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 12px rgba(61,43,31,0.06);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 40px;
+    display: flex;
+    gap: 4px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .nav-inner::-webkit-scrollbar { display: none; }
+  .nav-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 22px;
+    font-size: 12.5px;
+    font-weight: 500;
+    letter-spacing: 0.4px;
+    color: var(--warm-brown);
+    cursor: pointer;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .nav-tab:hover { color: var(--deep); }
+  .nav-tab.active {
+    color: var(--deep);
+    border-bottom-color: var(--accent);
+    font-weight: 600;
+  }
+  .nav-tab .icon {
+    font-size: 15px;
+  }
+
+  /* ── MAIN ── */
+  main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 44px 40px 80px;
+  }
+
+  /* ── SECTION ── */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: 36px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--beige);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .section-title-group {}
+  .section-eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 6px;
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 34px;
+    font-weight: 400;
+    line-height: 1.15;
+    color: var(--deep);
+  }
+  .section-count {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--taupe);
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    padding: 5px 14px;
+    border-radius: 50px;
+  }
+
+  /* ── PROMPT CARD ── */
+  .prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 24px;
+  }
+  .prompt-card {
+    background: white;
+    border-radius: 16px;
+    border: 1px solid var(--beige);
+    overflow: hidden;
+    transition: transform 0.25s, box-shadow 0.25s;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+  }
+  .prompt-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 48px rgba(61,43,31,0.1);
+  }
+  .card-accent-bar {
+    height: 4px;
+    width: 100%;
+  }
+  .card-body {
+    padding: 22px 24px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 14px;
+  }
+  .card-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 50px;
+    font-weight: 400;
+  }
+  .card-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    font-weight: 300;
+    color: var(--beige);
+    line-height: 1;
+  }
+  .card-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    font-weight: 500;
+    color: var(--deep);
+    margin-bottom: 10px;
+    line-height: 1.3;
+  }
+  .card-preview {
+    font-size: 13px;
+    color: var(--warm-brown);
+    line-height: 1.65;
+    flex: 1;
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .card-footer {
+    padding: 14px 24px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-top: 1px solid var(--cream);
+  }
+  .card-footer-label {
+    font-size: 11px;
+    color: var(--taupe);
+    font-family: 'DM Mono', monospace;
+  }
+  .expand-btn {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--accent);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.3px;
+    transition: gap 0.2s;
+  }
+  .expand-btn:hover { gap: 8px; }
+
+  /* ── MODAL (expanded card) ── */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(61,43,31,0.55);
+    backdrop-filter: blur(4px);
+    z-index: 500;
+    padding: 24px;
+    overflow-y: auto;
+    align-items: flex-start;
+    justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal-box {
+    background: var(--ivory);
+    border-radius: 20px;
+    max-width: 780px;
+    width: 100%;
+    margin: auto;
+    overflow: hidden;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.2);
+    animation: slideUp 0.3s cubic-bezier(.16,1,.3,1);
+  }
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .modal-top-bar { height: 5px; width: 100%; }
+  .modal-header {
+    padding: 28px 32px 20px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--beige);
+  }
+  .modal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 400;
+    color: var(--deep);
+    line-height: 1.25;
+  }
+  .modal-close {
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--warm-brown);
+    flex-shrink: 0;
+    margin-left: 16px;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--beige); }
+  .modal-content {
+    padding: 28px 32px 32px;
+  }
+  .prompt-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 12.5px;
+    line-height: 1.9;
+    color: var(--deep);
+    background: var(--cream);
+    border: 1px solid var(--beige);
+    border-radius: 12px;
+    padding: 20px 22px;
+    white-space: pre-wrap;
+    word-break: break-word;
+    max-height: 480px;
+    overflow-y: auto;
+  }
+  .prompt-text::-webkit-scrollbar { width: 6px; }
+  .prompt-text::-webkit-scrollbar-track { background: transparent; }
+  .prompt-text::-webkit-scrollbar-thumb { background: var(--sand); border-radius: 3px; }
+  .modal-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+  .copy-btn {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 11px 22px;
+    background: var(--deep);
+    color: var(--ivory);
+    border: none;
+    border-radius: 50px;
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    font-family: 'DM Sans', sans-serif;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .copy-btn:hover { background: var(--accent); transform: translateY(-1px); }
+  .copy-btn.copied { background: var(--image-color); }
+
+  /* ── FLASHCARD ── */
+  .flashcard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 18px;
+  }
+  .flashcard {
+    perspective: 900px;
+    height: 180px;
+    cursor: pointer;
+  }
+  .flashcard-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.55s cubic-bezier(.4,0,.2,1);
+  }
+  .flashcard.flipped .flashcard-inner {
+    transform: rotateY(180deg);
+  }
+  .flashcard-front, .flashcard-back {
+    position: absolute;
+    inset: 0;
+    border-radius: 14px;
+    backface-visibility: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid var(--beige);
+  }
+  .flashcard-front {
+    background: white;
+    justify-content: space-between;
+  }
+  .flashcard-back {
+    background: var(--deep);
+    transform: rotateY(180deg);
+    justify-content: center;
+  }
+  .fc-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 50px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+  }
+  .fc-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--deep);
+    line-height: 1.3;
+    flex: 1;
+    display: flex;
+    align-items: center;
+  }
+  .fc-flip-hint {
+    font-size: 10px;
+    color: var(--taupe);
+    font-family: 'DM Mono', monospace;
+    text-align: right;
+    letter-spacing: 0.5px;
+  }
+  .fc-back-text {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--sand);
+    line-height: 1.7;
+    display: -webkit-box;
+    -webkit-line-clamp: 7;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* ── COLOR VARIANTS ── */
+  .type-image .card-accent-bar, .type-image .modal-top-bar { background: var(--image-color); }
+  .type-image .card-tag, .type-image .fc-tag { background: var(--img-bg); color: var(--image-color); }
+
+  .type-video .card-accent-bar, .type-video .modal-top-bar { background: var(--video-color); }
+  .type-video .card-tag, .type-video .fc-tag { background: var(--vid-bg); color: var(--video-color); }
+
+  .type-audio .card-accent-bar, .type-audio .modal-top-bar { background: var(--audio-color); }
+  .type-audio .card-tag, .type-audio .fc-tag { background: var(--aud-bg); color: var(--audio-color); }
+
+  .type-logo .card-accent-bar, .type-logo .modal-top-bar { background: var(--logo-color); }
+  .type-logo .card-tag, .type-logo .fc-tag { background: var(--logo-bg); color: var(--logo-color); }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: 20px;
+    margin-bottom: 44px;
+  }
+  .overview-card {
+    background: white;
+    border-radius: 14px;
+    border: 1px solid var(--beige);
+    padding: 22px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(61,43,31,0.08);
+  }
+  .ov-icon {
+    width: 50px; height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+  }
+  .ov-info {}
+  .ov-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--taupe);
+    margin-bottom: 4px;
+  }
+  .ov-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--deep);
+  }
+  .ov-count {
+    font-size: 12px;
+    color: var(--warm-brown);
+    margin-top: 2px;
+  }
+  .welcome-msg {
+    background: linear-gradient(135deg, var(--deep) 0%, #5C3D28 100%);
+    border-radius: 16px;
+    padding: 32px 36px;
+    color: var(--ivory);
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .welcome-msg::after {
+    content: '"';
+    position: absolute;
+    right: 30px;
+    top: -10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 140px;
+    color: rgba(196,149,106,0.15);
+    line-height: 1;
+  }
+  .welcome-msg h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px;
+    font-weight: 300;
+    margin-bottom: 10px;
+    color: var(--ivory);
+  }
+  .welcome-msg p {
+    font-size: 14px;
+    color: var(--sand);
+    font-weight: 300;
+    max-width: 520px;
+    line-height: 1.7;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--deep);
+    padding: 40px;
+    text-align: center;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .footer-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px;
+    font-weight: 400;
+    color: var(--ivory);
+    margin-bottom: 6px;
+  }
+  .footer-links {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 12px;
+  }
+  .footer-link {
+    font-family: 'DM Mono', monospace;
+    font-size: 11.5px;
+    color: var(--sand);
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .footer-link:hover { color: var(--accent); }
+  .footer-divider {
+    width: 1px;
+    height: 14px;
+    background: rgba(255,255,255,0.15);
+  }
+  .footer-note {
+    font-size: 11px;
+    color: var(--taupe);
+    margin-top: 18px;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: 0.5px;
+  }
+
+  @media (max-width: 640px) {
+    header { padding: 32px 20px 24px; }
+    .nav-inner { padding: 0 16px; }
+    main { padding: 28px 16px 60px; }
+    .prompt-grid { grid-template-columns: 1fr; }
+    .modal-header { padding: 20px 20px 16px; }
+    .modal-content { padding: 20px; }
+    footer { padding: 32px 20px; }
+    .section-title { font-size: 26px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <div class="brand-tag">✦ SAADAA Pure Linen — Creative Vault</div>
+    <h1>Prompt <span>Library</span></h1>
+    <p class="header-sub">A curated collection of image, video & audio generation prompts for the SAADAA Pure Linen Collection</p>
+    <div class="header-meta">
+      <div class="meta-pill"><span class="dot" style="background:var(--image-color)"></span>7 Image Prompts</div>
+      <div class="meta-pill"><span class="dot" style="background:var(--video-color)"></span>5 Video Prompts</div>
+      <div class="meta-pill"><span class="dot" style="background:var(--audio-color)"></span>2 Voice-Over Scripts</div>
+      <div class="meta-pill"><span class="dot" style="background:var(--logo-color)"></span>1 Brand Logo</div>
+    </div>
+  </div>
+</header>
+
+<!-- NAV TABS -->
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-tab active" onclick="switchTab('overview')"><span class="icon">🏠</span> Overview</button>
+    <button class="nav-tab" onclick="switchTab('image')"><span class="icon">🖼️</span> Image Generation</button>
+    <button class="nav-tab" onclick="switchTab('video')"><span class="icon">🎬</span> Video Generation</button>
+    <button class="nav-tab" onclick="switchTab('audio')"><span class="icon">🎙️</span> Voice-Over</button>
+    <button class="nav-tab" onclick="switchTab('logo')"><span class="icon">✦</span> Brand Logo</button>
+    <button class="nav-tab" onclick="switchTab('flashcards')"><span class="icon">🗂️</span> Flash Cards</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ══ OVERVIEW ══ -->
+<section class="section active" id="tab-overview">
+  <div class="welcome-msg">
+    <h2>Welcome to the SAADAA Creative Vault</h2>
+    <p>Every prompt crafted below is designed for premium fashion AI generation — luxury editorial aesthetics, cinematic realism, and brand-first storytelling for the Pure Linen Collection.</p>
+  </div>
+  <div class="overview-grid">
+    <div class="overview-card" onclick="switchTab('image')">
+      <div class="ov-icon" style="background:var(--img-bg)">🖼️</div>
+      <div class="ov-info">
+        <div class="ov-label">Category</div>
+        <div class="ov-title">Image Generation</div>
+        <div class="ov-count">7 prompts • studio & editorial</div>
+      </div>
+    </div>
+    <div class="overview-card" onclick="switchTab('video')">
+      <div class="ov-icon" style="background:var(--vid-bg)">🎬</div>
+      <div class="ov-info">
+        <div class="ov-label">Category</div>
+        <div class="ov-title">Video Generation</div>
+        <div class="ov-count">5 prompts • cinematic reels</div>
+      </div>
+    </div>
+    <div class="overview-card" onclick="switchTab('audio')">
+      <div class="ov-icon" style="background:var(--aud-bg)">🎙️</div>
+      <div class="ov-info">
+        <div class="ov-label">Category</div>
+        <div class="ov-title">Voice-Over Scripts</div>
+        <div class="ov-count">2 scripts • 30-sec ad format</div>
+      </div>
+    </div>
+    <div class="overview-card" onclick="switchTab('logo')">
+      <div class="ov-icon" style="background:var(--logo-bg)">✦</div>
+      <div class="ov-info">
+        <div class="ov-label">Category</div>
+        <div class="ov-title">Brand Logo Ad</div>
+        <div class="ov-count">1 prompt • luxury editorial</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ IMAGE GENERATION ══ -->
+<section class="section" id="tab-image">
+  <div class="section-header">
+    <div class="section-title-group">
+      <div class="section-eyebrow">🖼️ Image Generation Prompts</div>
+      <div class="section-title">Studio & Editorial</div>
+    </div>
+    <div class="section-count">7 Prompts</div>
+  </div>
+  <div class="prompt-grid" id="image-grid"></div>
+</section>
+
+<!-- ══ VIDEO GENERATION ══ -->
+<section class="section" id="tab-video">
+  <div class="section-header">
+    <div class="section-title-group">
+      <div class="section-eyebrow">🎬 Video Generation Prompts</div>
+      <div class="section-title">Cinematic Fashion Reels</div>
+    </div>
+    <div class="section-count">5 Prompts</div>
+  </div>
+  <div class="prompt-grid" id="video-grid"></div>
+</section>
+
+<!-- ══ VOICE-OVER ══ -->
+<section class="section" id="tab-audio">
+  <div class="section-header">
+    <div class="section-title-group">
+      <div class="section-eyebrow">🎙️ Voice-Over Scripts</div>
+      <div class="section-title">30-Second Commercial</div>
+    </div>
+    <div class="section-count">2 Scripts</div>
+  </div>
+  <div class="prompt-grid" id="audio-grid"></div>
+</section>
+
+<!-- ══ BRAND LOGO ══ -->
+<section class="section" id="tab-logo">
+  <div class="section-header">
+    <div class="section-title-group">
+      <div class="section-eyebrow">✦ Brand Logo Prompt</div>
+      <div class="section-title">Luxury Static Ad</div>
+    </div>
+    <div class="section-count">1 Prompt</div>
+  </div>
+  <div class="prompt-grid" id="logo-grid"></div>
+</section>
+
+<!-- ══ FLASH CARDS ══ -->
+<section class="section" id="tab-flashcards">
+  <div class="section-header">
+    <div class="section-title-group">
+      <div class="section-eyebrow">🗂️ Flash Cards</div>
+      <div class="section-title">Quick Reference — Tap to Flip</div>
+    </div>
+  </div>
+  <div class="flashcard-grid" id="flashcard-container"></div>
+</section>
+
+</main>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <div class="modal-top-bar" id="modal-bar"></div>
+    <div class="modal-header">
+      <div>
+        <div class="section-eyebrow" id="modal-eyebrow" style="margin-bottom:6px"></div>
+        <div class="modal-title" id="modal-title"></div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-content">
+      <div class="prompt-text" id="modal-text"></div>
+      <div class="modal-actions">
+        <button class="copy-btn" id="copy-btn" onclick="copyPrompt()">📋 Copy Prompt</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-name">Mohammad Abrar Alam</div>
+    <div class="footer-links">
+      <a href="mailto:abrarimam7860@gmail.com" class="footer-link">✉ abrarimam7860@gmail.com</a>
+      <div class="footer-divider"></div>
+      <a href="https://linkedin.com/in/abraralam2004" target="_blank" class="footer-link">🔗 linkedin.com/in/abraralam2004</a>
+    </div>
+    <div class="footer-note">SAADAA Pure Linen Collection — Creative Prompt Library · 2025</div>
+  </div>
+</footer>
+
+<script>
+const DATA = {
+  image: [
+    {
+      num: "01",
+      title: "Hero Front-Facing Studio Ad",
+      preview: "Ultra-realistic premium fashion e-commerce advertisement for SAADAA Pure Linen Collection. Pure white luxury studio background...",
+      full: `Ultra-realistic premium fashion e-commerce advertisement for SAADAA Pure Linen Collection.
+Pure white luxury studio background.
+Indian female model wearing [PRODUCT DETAILS], standing front-facing with soft smile, natural wavy hair, elegant neutral makeup.
+Pose: straight standing posture, relaxed arms.
+Add:
+• Large hero model on left side
+• Luxury SAADAA logo top left
+• Premium serif typography
+
+Text:
+BREATHE IN LINEN
+100% PURE LINEN
+LIGHTWEIGHT • BREATHABLE • NATURAL FIBER
+
+Soft diffused commercial studio lighting, subtle rim glow, soft realistic shadows.
+Amazon premium listing style, Meesho luxury seller catalog, ultra realistic fabric texture, sharp linen folds, 8K product photography.`
+    },
+    {
+      num: "02",
+      title: "Seated Elegance — Wooden Chair",
+      preview: "Luxury linen fashion campaign for SAADAA. Indian female model seated gracefully on wooden chair...",
+      full: `Luxury linen fashion campaign for SAADAA.
+Pure white seamless studio background.
+Indian female model wearing [PRODUCT DETAILS].
+
+Pose:
+• Sitting gracefully on wooden chair
+• Slightly bent posture
+• One hand resting on lap
+• Other hand lightly touching face
+
+Expression: natural elegant smile.
+Soft commercial studio lighting.
+Minimal shadows.
+Realistic premium e-commerce catalog style, breathable linen aesthetic, ultra sharp fabric details.`
+    },
+    {
+      num: "03",
+      title: "Classical Pillar — Editorial Pose",
+      preview: "Premium fashion editorial ad. Indian female model standing beside classical white pillar, slightly bending body...",
+      full: `Premium fashion editorial ad for SAADAA Pure Linen Collection.
+Pure white studio background.
+Indian female model wearing [PRODUCT DETAILS].
+
+Pose:
+• Standing beside classical white pillar
+• Slightly bending body
+• One shoulder leaning against pillar
+• Crossed relaxed legs
+• Soft confident smile
+
+Bright commercial lighting with luxury glow.
+Minimalist clean catalog composition, realistic linen folds, premium Amazon fashion listing style.`
+    },
+    {
+      num: "04",
+      title: "Gen-Z Influencer — Cinematic Portrait",
+      preview: "Hyper-realistic Gen-Z Indian female influencer, 21 years old, golden-ratio balanced symmetrical facial proportions...",
+      full: `Hyper-realistic Gen-Z Indian female influencer 21 years old with golden-ratio balanced symmetrical facial proportions, high cheekbones, soft jawline, expressive eyes, medium wavy hair framing the face, natural skin texture with subtle imperfections, minimal modern makeup.
+
+Camera: Arri Alexa 35
+Lens: ARRI Signature Prime 50mm
+Focal Length: 50mm
+
+Cinematic soft lighting, shallow DOF, realistic textures, authentic human look — background outdoor natural light.
+Composition optimized so outfits, props, or product can be swapped while retaining realism.`
+    },
+    {
+      num: "05",
+      title: "Over-the-Shoulder — Side Pose",
+      preview: "Full-body studio portrait in an elegant over-the-shoulder pose, body turned three-quarters away from camera...",
+      full: `Full-body studio portrait of a young Indian female in an elegant over-the-shoulder pose.
+Body turned three-quarters away from camera.
+Head turned back toward lens.
+One arm gently raised behind the head, the other relaxed along the side.
+Upright balanced stance, soft feminine posture.
+Golden-ratio balanced proportions.
+
+Minimal grey seamless studio backdrop.
+Matte grey floor.
+Soft diffused front-left lighting with gentle shadows.
+Clean modern fashion lookbook style — neutral, minimal, elegant, ultra-realistic.
+
+Brand Name: SAADAA PURE LINEN COLLECTION
+Headline: Breathe in Linen`
+    },
+    {
+      num: "06",
+      title: "Round Table — Lifestyle Scene",
+      preview: "Luxury minimalist linen fashion advertisement. Model seated beside modern round white table with ceramic vase and dry flowers...",
+      full: `Luxury minimalist linen fashion advertisement for SAADAA.
+Pure white studio background.
+Indian female model wearing [PRODUCT DETAILS].
+
+Pose:
+• Model seated beside modern round white table
+• Elbow resting on table
+• Slight body bend
+• Soft smile
+
+Props:
+• White ceramic vase
+• Dry flowers
+
+Soft natural daylight commercial lighting.
+Ultra-realistic premium catalog photography.`
+    },
+    {
+      num: "07",
+      title: "Brand Logo Static Ad",
+      preview: "Premium luxury digital static ad for SAADAA PURE LINEN collection. Minimal luxury editorial composition with soft beige linen-inspired backdrop...",
+      full: `Design a premium luxury digital static ad for SAADAA PURE LINEN collection.
+
+Brand: SAADAA
+Headline: BREATHE IN LINEN
+Subheadline: Pure Linen Collection
+Body Text: Designed for Ease
+CTA: Shop Now
+
+Layout: Minimal luxury editorial composition
+Background: Soft beige textured linen-inspired backdrop
+Center: Elegant Indian female model wearing off-white pure linen outfit
+
+Typography:
+• Modern serif for headline
+• Minimal sans-serif for secondary text
+
+Visual Hierarchy:
+• Large bold headline
+• Subtle supporting text
+• Balanced whitespace
+
+Bottom: SAADAA logo + Minimal rectangular Shop Now button
+
+Color Palette: Ivory, Warm beige, Sand, Soft taupe
+
+Style: Luxury editorial, Instagram/Facebook ad format
+Sophisticated Indian premium fashion branding, ultra-clean elegant composition, commercially polished.`
+    }
+  ],
+  video: [
+    {
+      num: "01",
+      title: "Holiday Linen Magic — 10s Scene",
+      preview: "8K hyper-realistic cinematic scene. Graceful figure in elegant flowing white gown decorating an evergreen tree with luxurious fabrics...",
+      full: `Create an 8K hyper-realistic cinematic scene, very natural skin texture.
+
+Scene Flow (10s):
+0–3s: Wide shot of a cozy, softly lit space with a plain evergreen tree standing tall. A graceful figure in an elegant flowing white gown walks into frame, carrying a box of unexpected decorative elements.
+
+3–6s: Close-up of her hands draping luxurious fabrics over the tree like a couture dress, adding shimmering metallic ribbons and delicate fairy lights that begin to glow warmly.
+
+6–9s: Quick montage of unique ornaments being placed — crystal pendants, floral accents, whimsical feathers — while the lady adjusts the final touches with poise and charm.
+
+9–10s: Pull back to reveal the fully transformed tree glowing like a magical centerpiece, with the lady standing beside it, admiring the creation against a backdrop of soft holiday lights.
+
+Mood: Elegant, festive, and imaginative — blending fashion and holiday magic.
+Audio: Gentle modern holiday instrumental with a dreamy, cinematic tone.`
+    },
+    {
+      num: "02",
+      title: "Premium Fashion Ad — Full Reference",
+      preview: "Highly realistic premium cinematic fashion advertisement video using reference video for movement, uploaded model image for identity preservation...",
+      full: `Create a highly realistic premium cinematic fashion advertisement video using:
+1. Reference video for movement, body posture, walking style, camera motion, transitions, and pacing
+2. Uploaded model image for exact facial identity preservation
+3. Product image for exact clothing design, color, fabric texture, fitting, folds, stitching, and premium visual details
+
+VIDEO STYLE: Luxury commercial fashion ad, ultra-realistic, cinematic, elegant, premium lifestyle branding.
+
+OUTPUT:
+• Duration: 8–10 seconds
+• Aspect ratio: 9:16 (vertical for reels/ads)
+• Resolution: 4K
+• Frame rate: 24fps cinematic smooth motion
+
+MODEL: Preserve exact facial features, natural skin texture, symmetrical realistic face, attractive natural smile, realistic blinking, natural eye movement, smooth hair motion. No face distortion. No identity change.
+
+MOVEMENT: Smooth forward walk, slight backward turn, side-to-side natural body motion, shoulder movement, elegant fabric flow, slow confident pose transitions.
+
+CAMERA: Smooth cinematic dolly in, side tracking shot, slow-motion close-up, soft zoom transition, dynamic angle change.
+
+PRODUCT: Luxurious fabric texture, sharp stitching details, natural realistic folds, elegant fabric flow, enhanced premium shine (subtle), rich realistic color depth, fancy sophisticated appearance.
+
+AVOID: Unnatural face morphing, plastic skin, clothing deformation, extra fingers, body distortion, AI artifacts, jerky movement, floating fabric.`
+    },
+    {
+      num: "03",
+      title: "Pure Linen — Summer Breeze Ad",
+      preview: "5–10 second ultra-realistic cinematic fashion advertisement for the Saadaa Pure Linen Collection. Lightweight breathable fabric, natural airy texture...",
+      full: `Create a 5–10 second ultra-realistic cinematic fashion advertisement for the Saadaa Pure Linen Collection.
+Use the reference video for exact movement, transitions, and camera style.
+Use the uploaded model image for perfect facial consistency.
+
+STYLE: Minimal, premium, breathable summer fashion ad. Luxury + simplicity + natural elegance.
+
+VIDEO: Duration 5–10s, Vertical 9:16, 4K cinematic quality, smooth slow-motion + natural motion mix.
+
+MODEL: Preserve exact face, natural soft smile, calm confident expression, realistic skin texture. No distortion.
+
+MOVEMENT: Smooth forward walk, gentle side turn, soft fabric movement in air, natural hand motion, relaxed posture.
+
+PRODUCT FOCUS (VERY IMPORTANT):
+• Lightweight breathable fabric
+• Natural airy texture
+• Soft elegant folds
+• Premium minimal design
+• Subtle luxury look
+• Flowing movement with air
+
+SCENE: Bright summer daylight OR soft golden hour. Clean minimal background (studio or outdoor terrace). Slight wind to enhance fabric movement.
+
+CAMERA: Slow zoom-in, side tracking shot, close-up on fabric texture, smooth transition cuts.
+
+TEXT OVERLAY (optional):
+"Pure Linen. Pure Comfort."
+"Breathe Easy. Wear Better."
+"Saadaa Linen Collection"
+
+AVOID: Fake fabric, stiff cloth, plastic skin, unnatural smile, jerky motion, over-editing.`
+    },
+    {
+      num: "04",
+      title: "Luxury Reel — Cinematic Zoom",
+      preview: "5–10 second ultra-realistic cinematic fashion ad. Fast cinematic zoom, side tracking shot, close-up fabric detail...",
+      full: `Create a 5–10 second ultra-realistic cinematic fashion ad video using the uploaded reference video for exact movement, transitions, camera motion, and pacing, and the uploaded model image for exact facial identity preservation.
+
+VIDEO:
+• Duration: 5–10 seconds
+• Vertical 9:16
+• 4K quality
+• Smooth cinematic motion
+
+MODEL: Preserve exact face, natural attractive smile, realistic facial expression, soft eye movement, natural body posture. No face distortion.
+
+MOVEMENT (follow reference video exactly):
+• Smooth forward movement
+• Slight side turn
+• Backward glance
+• Elegant body motion
+• Natural hand movement
+• Smooth confident walk
+
+PRODUCT: Sharp fabric details, luxury texture, realistic folds, elegant motion flow, rich color depth, fancy premium appearance.
+
+CAMERA: Fast cinematic zoom, side tracking shot, close-up fabric detail, smooth transition cuts.
+
+LIGHTING: Luxury soft studio lighting, golden cinematic highlights, premium fashion commercial look.
+
+STYLE: Modern luxury fashion brand advertisement. Highly realistic. Engaging. Clean aesthetic.
+
+AVOID: Face morphing, artificial smile, blurry product, jerky motion, distorted body, unrealistic fabric.`
+    },
+    {
+      num: "05",
+      title: "Premium 15s — Extended Cut",
+      preview: "Highly realistic premium cinematic fashion advertisement. Duration 8–15 seconds, 4K 24fps, with full scene transitions and product hero treatment...",
+      full: `Create a highly realistic premium cinematic fashion advertisement video using:
+1. Reference video for movement, body posture, walking style, camera motion, transitions, and pacing
+2. Uploaded model image for exact facial identity preservation
+3. Product image for exact clothing design, color, fabric texture, fitting, folds, stitching, and premium visual details
+
+OUTPUT:
+• Duration: 8–15 seconds
+• Aspect ratio: 9:16
+• Resolution: 4K
+• Frame rate: 24fps cinematic smooth motion
+
+MODEL: Preserve exact facial features, natural skin texture, symmetrical realistic face, attractive natural smile, soft confident facial expression, realistic blinking, natural eye movement, smooth hair motion. No face distortion. No identity change. Consistent facial structure throughout video.
+
+MOVEMENT: Smooth forward walk, slight backward turn, side-to-side natural body motion, shoulder movement, elegant fabric flow, slow confident pose transitions, natural hand movement, controlled body balance.
+
+CAMERA: Smooth cinematic dolly in, side tracking shot, slow-motion close-up, soft zoom transition, dynamic angle change, premium fashion commercial style.
+
+PRODUCT PRESENTATION (visual hero):
+• Luxurious fabric texture
+• Sharp stitching details
+• Natural realistic folds
+• Elegant fabric flow
+• Enhanced premium shine (subtle, not artificial)
+• Rich realistic color depth
+• Perfect fitting on model
+
+TRANSITIONS: Smooth motion blur, cinematic cross movement, slow elegant cut, fashion-commercial pacing.
+
+FINAL: Create a visually stunning luxury apparel advertisement that looks like a professional commercial shoot for a premium fashion brand, emotionally attractive, modern, stylish, and highly engaging for customers.`
+    }
+  ],
+  audio: [
+    {
+      num: "01",
+      title: "30-Second Cinematic Commercial Script",
+      preview: "Luxury fashion commercial script with Scene-by-scene breakdown. Hook → Features → CTA structure...",
+      full: `Create a 30-second cinematic luxury fashion commercial for SAADAA's PURE LINEN collection.
+
+Brand: SAADAA | Collection: Pure Linen by SAADAA | Tagline: Breathe In Linen
+Ad Structure: Hook → Features & Benefits → Store / Location CTA
+Style: Luxury editorial fashion film, Minimal premium Indian fashion aesthetic
+
+────────────────────────────────
+SCENE 1–3 (0–8 sec) — INTRODUCTION
+────────────────────────────────
+Visual: A silent beige-toned room. Morning sunlight pours through flowing white linen curtains. Close-up: Fabric moves gently in the breeze. Macro shot of pure linen weave catching soft golden light.
+Text: BREATHE IN LINEN
+Voiceover: "What if comfort could look this elegant?"
+Camera: Slow cinematic push-in.
+
+────────────────────────────────
+SCENE 4–7 (8–20 sec) — FEATURES
+────────────────────────────────
+Visual: Elegant Indian female model walks through a minimalist sandstone courtyard wearing off-white PURE LINEN co-ord set. Slow-motion fabric movement. Macro detail shots: stitching, collar structure, sleeve folds, breathable texture.
+Voiceover: "Crafted from pure linen. Lightweight. Breathable. Naturally soft. Designed to move with you, for every moment of ease."
+On-screen text: 100% Pure Linen | Breathable Comfort | Timeless Elegance
+
+────────────────────────────────
+SCENE 8–10 (20–26 sec) — EMOTION
+────────────────────────────────
+Visual: Model smiles softly while sunlight highlights fabric texture. Walking gracefully across balcony. Wind catches the linen naturally.
+Voiceover: "Luxury that feels effortless. Elegance that breathes."
+
+────────────────────────────────
+SCENE 11–12 (26–30 sec) — CTA
+────────────────────────────────
+Minimal beige luxury background. Product display centered. Brand logo appears.
+Text: SAADAA | PURE LINEN COLLECTION | Breathe In Linen | Visit Us: [STORE ADDRESS] | Shop Online: [WEBSITE]
+Voiceover: "Discover Pure Linen by SAADAA. Visit us at [CITY / STORE NAME] or shop online today."
+CTA: SHOP NOW
+
+Negative Prompt: Avoid flashy colors, artificial skin, plastic-looking fabric, exaggerated glamour, cluttered background, distorted hands, harsh lighting.`
+    },
+    {
+      num: "02",
+      title: "Minimal Voiceover — Script Only",
+      preview: "What if comfort could look this elegant? Introducing Pure Linen by SAADAA. Crafted from the finest linen...",
+      full: `What if comfort could look this elegant?
+
+Introducing Pure Linen by SAADAA.
+Crafted from the finest linen,
+lightweight,
+breathable,
+effortlessly refined.
+
+Designed to move with you,
+through every moment.
+
+Luxury that feels natural.
+Elegance that breathes.
+
+SAADAA Pure Linen Collection.
+Breathe In Linen.
+
+Visit us at [LOCATION]
+or shop online today.`
+    }
+  ],
+  logo: [
+    {
+      num: "01",
+      title: "Premium Digital Static Ad",
+      preview: "Design a premium luxury digital static ad for SAADAA PURE LINEN collection. Minimal luxury editorial composition with soft beige linen backdrop...",
+      full: `Design a premium luxury digital static ad for SAADAA PURE LINEN collection.
+
+Brand: SAADAA
+Headline: BREATHE IN LINEN
+Subheadline: Pure Linen Collection
+Body Text: Designed for Ease
+CTA: Shop Now
+
+Layout: Minimal luxury editorial composition
+Background: Soft beige textured linen-inspired backdrop
+Center: Elegant Indian female model wearing off-white pure linen outfit
+
+Typography:
+• Modern serif for headline
+• Minimal sans-serif for secondary text
+
+Visual Hierarchy:
+• Large bold headline
+• Subtle supporting text
+• Balanced whitespace
+
+Bottom: SAADAA logo + Minimal rectangular "Shop Now" button
+
+Color Palette: Ivory • Warm beige • Sand • Soft taupe
+
+Style:
+• Luxury editorial
+• Instagram / Facebook ad format
+• Sophisticated Indian premium fashion branding
+• Ultra-clean elegant composition
+• Commercially polished`
+    }
+  ]
+};
+
+let currentPromptText = '';
+
+function buildCards(data, containerId, type) {
+  const container = document.getElementById(containerId);
+  container.innerHTML = '';
+  data.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = `prompt-card type-${type}`;
+    const typeLabel = { image: '🖼️ Image', video: '🎬 Video', audio: '🎙️ Voice-Over', logo: '✦ Logo' }[type];
+    div.innerHTML = `
+      <div class="card-accent-bar"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <span class="card-tag">${typeLabel}</span>
+          <span class="card-num">${item.num}</span>
+        </div>
+        <div class="card-title">${item.title}</div>
+        <div class="card-preview">${item.preview}</div>
+      </div>
+      <div class="card-footer">
+        <span class="card-footer-label">Prompt ${item.num}</span>
+        <button class="expand-btn" onclick="openModal('${type}', ${i})">View Full →</button>
+      </div>`;
+    container.appendChild(div);
+  });
+}
+
+function buildFlashcards() {
+  const container = document.getElementById('flashcard-container');
+  container.innerHTML = '';
+  const all = [
+    ...DATA.image.map(d => ({...d, type: 'image'})),
+    ...DATA.video.map(d => ({...d, type: 'video'})),
+    ...DATA.audio.map(d => ({...d, type: 'audio'})),
+    ...DATA.logo.map(d => ({...d, type: 'logo'}))
+  ];
+  const typeLabel = { image: '🖼️ Image', video: '🎬 Video', audio: '🎙️ Voice-Over', logo: '✦ Logo' };
+  all.forEach((item, i) => {
+    const div = document.createElement('div');
+    div.className = 'flashcard';
+    div.innerHTML = `
+      <div class="flashcard-inner">
+        <div class="flashcard-front">
+          <span class="fc-tag type-${item.type}">${typeLabel[item.type]} · ${item.num}</span>
+          <div class="fc-title">${item.title}</div>
+          <div class="fc-flip-hint">tap to reveal →</div>
+        </div>
+        <div class="flashcard-back">
+          <div class="fc-back-text">${item.full}</div>
+        </div>
+      </div>`;
+    div.onclick = () => div.classList.toggle('flipped');
+    container.appendChild(div);
+  });
+}
+
+buildCards(DATA.image, 'image-grid', 'image');
+buildCards(DATA.video, 'video-grid', 'video');
+buildCards(DATA.audio, 'audio-grid', 'audio');
+buildCards(DATA.logo, 'logo-grid', 'logo');
+buildFlashcards();
+
+function switchTab(tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + tab).classList.add('active');
+  const tabs = ['overview','image','video','audio','logo','flashcards'];
+  document.querySelectorAll('.nav-tab')[tabs.indexOf(tab)].classList.add('active');
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+function openModal(type, index) {
+  const item = DATA[type][index];
+  const typeLabel = { image: '🖼️ Image Generation', video: '🎬 Video Generation', audio: '🎙️ Voice-Over Script', logo: '✦ Brand Logo' }[type];
+  document.getElementById('modal-eyebrow').textContent = typeLabel + ' · Prompt ' + item.num;
+  document.getElementById('modal-title').textContent = item.title;
+  document.getElementById('modal-text').textContent = item.full;
+  document.getElementById('modal-bar').className = 'modal-top-bar type-' + type;
+  document.getElementById('modal-box').className = 'modal-box type-' + type;
+  currentPromptText = item.full;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal(event) {
+  if (!event || event.target === document.getElementById('modal')) {
+    document.getElementById('modal').classList.remove('open');
+    document.body.style.overflow = '';
+  }
+}
+
+function copyPrompt() {
+  navigator.clipboard.writeText(currentPromptText).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Copied!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '📋 Copy Prompt';
+      btn.classList.remove('copied');
+    }, 2000);
+  });
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+</script>
+</body>
+</html>
